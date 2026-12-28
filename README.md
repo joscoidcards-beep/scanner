@@ -2,7 +2,7 @@
 
 Staff use one shared password. There is no account setup. The password is SCANNER_PASSCODE in scanner/.env. Keep it random, at least 12 characters long, and share only this password with gate staff. Lock the scanner when unattended. Passwords stay in page memory until lock or reload.
 
-## Local use
+## Local use 
 
 Run `npm start` from the scanner folder with Node.js 22 or newer. Open [localhost:3200](http://localhost:3200). The local server reads SUPABASE_URL and SUPABASE_SECRET_KEY from ../admin/.env unless supplied in scanner/.env or the environment. Restart the server after changing settings. Run `npm test` for offline tests.
 
