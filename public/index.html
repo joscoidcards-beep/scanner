@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#04022a">
+  <title>Guest check-in · vivo VIRSA</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/jsQR.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="logo" src="/virsa.png" alt="vivo VIRSA 12th Anniversary">
+  <section class="card">
+    <header><h1>Guest check-in</h1><button hidden class="link" id="lock">Lock</button></header>
+    <form id="login" method="post">
+      <p>Enter your staff passcode to scan tickets.</p>
+      <label>Staff passcode<input id="pass" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button id="unlock">Unlock scanner</button>
+    </form>
+    <div id="desk" hidden>
+      <div id="scanner">
+        <div class="view">
+          <video muted playsinline autoplay></video>
+          <div id="frame" hidden></div>
+          <div id="placeholder">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 15V4h12m18 0h12v11M3 33v11h12m18 0h12V33M11 11h9v9h-9zm17 0h9v9h-9zM11 28h9v9h-9zm17 0h4v4h5m-9 5h5m4-10v1"/></svg>
+            <p id="cameraHint">Scan a ticket to check in a guest.</p>
+          </div>
+        </div>
+        <button id="camera">Start camera</button>
+        <p id="tip" hidden>Center one QR code inside the frame.</p>
+        <form id="manual" method="post">
+          <label for="code">Or enter the ticket code</label>
+          <div class="row"><input id="code" placeholder="ABC234" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required pattern="[a-zA-Z0-9]{6}">
+          <button>Check in</button></div>
+        </form>
+      </div>
+      <div id="result" hidden role="status">
+        <div id="icon"></div><h2 id="heading"></h2>
+        <strong id="guest"></strong><p id="details"></p>
+        <button id="next">Scan next ticket</button>
+      </div>
+    </div>
+    <p id="message" role="alert"></p>
+  </section>
+  <footer>Made with <span>♥</span> by Josco Id Cards</footer>
+</main>
+</body>
+</html>
