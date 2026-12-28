@@ -2,6 +2,6 @@
   "name":"virsa-gate",
   "private":true,
   "type":"module",
-  "scripts":{"start":"node server.js","test":"node --test"},
+  "scripts":{"start":"node local-dev.mjs","test":"node --test"},
   "engines":{"node":">=22"}
 }

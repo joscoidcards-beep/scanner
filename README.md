@@ -4,11 +4,11 @@ Staff use one shared password. There is no account setup. The password is SCANNE
 
 ## Local use
 
-Run `node scanner/server.js` from the repository root with Node.js 22 or newer. Open [localhost:3200](http://localhost:3200). The local server reads SUPABASE_URL and SUPABASE_SECRET_KEY from admin/.env unless supplied in scanner/.env or the environment. Restart the server after changing settings. Run `node scanner/checkin.test.js` for offline tests.
+Run `npm start` from the scanner folder with Node.js 22 or newer. Open [localhost:3200](http://localhost:3200). The local server reads SUPABASE_URL and SUPABASE_SECRET_KEY from ../admin/.env unless supplied in scanner/.env or the environment. Restart the server after changing settings. Run `npm test` for offline tests.
 
 ## Phones and Vercel
 
-1. Create a separate Vercel project from the same repository. Set its Root Directory to `scanner` and choose the Other framework preset. The included vercel.json publishes public and uses api/checkin.js as a Node function.
+1. For the standalone scanner repository, use the repository root as the Vercel Root Directory. The included vercel.json selects Other, publishes public and uses api/checkin.js as the only Node function.
 2. In the scanner project's environment settings add SCANNER_PASSCODE from scanner/.env and SUPABASE_URL and SUPABASE_SECRET_KEY from admin/.env. Use a dedicated Supabase secret key for the scanner if available. Never place these secrets inside public or the registration frontend.
 3. Deploy and open the HTTPS URL on each phone. A plain HTTP LAN address cannot enable the camera. Allow camera access and tap Start camera. Use the QR code on the individual ticket, not the invitation's map QR.
 4. Verify with a test registration before opening the gate. A successful scan immediately updates the live guest. If needed use the six-character code from the admin dashboard.

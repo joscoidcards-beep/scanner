@@ -1,7 +1,7 @@
 import http from 'node:http';
 import {readFileSync} from 'node:fs';
 import {parseEnv} from 'node:util';
-import {createHandler} from './api/checkin.js';
+import {createHandler} from './lib/checkin.js';
 
 function config(file){
   try{return parseEnv(readFileSync(new URL(file,import.meta.url),'utf8'));}

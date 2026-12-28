@@ -1,4 +1,4 @@
-import {createHandler} from './api/checkin.js';
+import {createHandler} from './lib/checkin.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
